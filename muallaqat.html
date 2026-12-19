@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المُعلّقات وأزمات العصر | ديوان الروائع الخالدة</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .crisis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .crisis-tab {
+            background: linear-gradient(145deg, #1d1812, #110e0a);
+            border: 1px solid var(--gold-dim);
+            border-bottom: 3px solid var(--gold-dim);
+            border-radius: 14px;
+            padding: 16px 12px;
+            color: var(--ivory-text);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .crisis-tab:hover, .crisis-tab.active {
+            background: linear-gradient(145deg, #2b2318, #19140d);
+            border-color: var(--gold-royal);
+            border-bottom: 4px solid var(--gold-royal);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+        }
+        .crisis-tab h3 {
+            color: var(--gold-royal);
+            font-size: 1.12rem;
+            margin-bottom: 4px;
+        }
+        .crisis-tab span {
+            font-size: 0.85rem;
+            color: var(--muted-sand);
+        }
+        .diagnosis-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .diag-box {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid var(--gold-dim);
+            border-right: 4px solid var(--gold-royal);
+            border-radius: 12px;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="diwan-header">
+        <div class="brand-title">
+            <span style="font-size: 1.8rem; color: #d4af37;">۞</span>
+            <h1>ديوان الروائع الخالدة</h1>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html">أطلس الحياة والشعر</a>
+            <a href="stage.html">سُوقُ عُكاظ التفاعلي</a>
+            <a href="muallaqat.html">المُعلّقات وأزمات العصر</a>
+            <a href="arabic-day.html">اليوم العالمي للضاد ✦</a>
+        </nav>
+    </header>
+
+    <div class="poetry-ticker">
+        <div class="ticker-content">
+            ✦ الْمُعَلَّقَاتُ السَّبْعُ: دُسْتُورُ الْفِكْرِ وَالْعِزَّةِ وَالسَّلَامِ فِي مُوَاجَهَةِ أَزَمَاتِ الْعَصْرِ الْحَدِيثِ ✦
+        </div>
+    </div>
+
+    <main class="atlas-dashboard">
+        <div style="text-align: center; margin-bottom: 24px;">
+            <h2 style="color: #d4af37; font-size: 1.95rem; margin-bottom: 8px;">⚖ المُعلّقاتُ الخالدةُ في مواجهةِ أزماتِ العصر ⚖</h2>
+            <p style="color: #b8ad94; font-size: 1.1rem; max-width: 820px; margin: 0 auto;">
+                اختر إحدى أزمات الإنسان المعاصر أدناه، ليُجيبكَ شاعرُ المعلّقةِ بالحلِّ الفكريِّ والأبياتِ الخالدة (انقر على أي بيت لكشف معناه):
+            </p>
+        </div>
+
+        <!-- لوحة اختيار أزمات العصر الخمس -->
+        <div class="crisis-grid">
+            
+                <h3>1. التبعية وفقدان الهوية</h3>
+                <span>معلقة عمرو بن كلثوم</span>
+            </div>
+            <div class="crisis-tab" onclick="loadCrisis('peace', this)">
+                <h3>2. الحروب وصراع الأقطاب</h3>
+                <span>معلقة زهير بن أبي سلمى</span>
+            </div>
+            <div class="crisis-tab" onclick="loadCrisis('alienation', this)">
+                <h3>3. العزوف والضياع العبثي</h3>
+                <span>معلقة طرفة بن العبد</span>
+            </div>
+            <div class="crisis-tab" onclick="loadCrisis('merit', this)">
+                <h3>4. الاستسلام والشكوى</h3>
+                <span>معلقة عنترة بن شداد</span>
+            </div>
+            <div class="crisis-tab" onclick="loadCrisis('materialism', this)">
+                <h3>5. طغيان المادة والقلق</h3>
+                <span>معلقة لبيد بن ربيعة</span>
+            </div>
+        </div>
+        <!-- مسرح التشخيص الفكري والحلول من المعلقات -->
+        <section class="poet-stage-box theme-pride" id="crisis-stage"></section>
+    </main>
+
+    <footer class="diwan-footer">
+        <p>المُعلّقات وأزمات العصر — نشاط مادة اللغة العربية | اشراف : م.م كمال علي | إعداد: حسن حيدر ناجح | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const muallaqatSolutions = {
+            identity: {
+                crisisName: "أزمة التبعية الفكرية والأجندات الخارجية",
+                poet: "عمرو بن كلثوم التغلبي",
+                muallaqaTitle: "معلقة: أَلا هُبّي بِصَحنِكِ فَأَصبِحينا",
+                theme: "theme-pride",
+                scene: "pride",
+                aura: "mutanabbi",
+                modernProblem: "في عالمٍ تحاول فيه الأجندات الثقافية والإعلامية إذابة هوية الشباب وجعلهم تابعين بلا جذور، يفقد الإنسان ثقته بتراثه ولغته.",
+                ancientCure: "تُرسّخ معلقة عمرو بن كلثوم مبدأ السيادة الفكرية وعزة النفس: الإنسان الحر لا يرضى بالذل ولا يتبع غيره، بل يصنع مجده وكرامته باستقلالية وثبات.",
+                verses: [
+                    ["أَلا لا يَجهَلَن أَحَدٌ عَلَينا", "فَنَجهَلَ فَوقَ جَهلِ الجاهِلينا", "تحذير حازم لكل من يحاول التعدي على كرامتنا؛ فالرد على الجهل والعدوان يكون أقوى وأشد."],
+                    ["إِذا بَلَغَ الفِطامَ لَنا صَبِيٌّ", "تَخِرُّ لَهُ الجَبابِرُ ساجِدينا", "صورة فنية مهيبة تعبّر عن عزة الأمة التي يتربى أبناؤها على الشموخ منذ الصغر."],
+                    ["وَنَشرَبُ إِن وَرَدنا الماءَ صَفواً", "وَيَشرَبُ غَيرُنا كَدَراً وَطينا", "نأخذ من الحياة والمجد أعلاه وأصفاه، ولا نرضى بالفتات أو التبعية لأحد."],
+                    ["مَلَأنا البَرَّ حَتّى ضاقَ عَنّا", "وَظَهرَ البَحرِ نَملَؤُهُ سَفينا", "الحضور الفاعل والقوة في البر والبحر، لا الانزواء والضعف أمام الأمم."]
+                ]
+            },
+            peace: {
+                crisisName: "أزمة الصراعات المدمرة وضياع السلم بين الشرق والغرب",
+                poet: "زهير بن أبي سلمى",
+                muallaqaTitle: "معلقة: أَمِن أُمِّ أَوفى دِمنَةٌ لَم تَكَلَّمِ",
+                theme: "theme-wisdom",
+                scene: "wisdom",
+                aura: "tarafa",
+                modernProblem: "تشتعل الحروب والاستقطابات اليوم بسبب غياب صوت العقل، وتفضيل المصالح الضيقة على أرواح الأبرياء واستقرار المجتمعات.",
+                ancientCure: "يقدم زهير دستوراً واقعياً للسلام الاجتماعي: الحرب وحشٌ يطحن الجميع بلا استثناء، وبناء الأوطان يقوم على الصدق، العدل، وتحمل المسؤولية.",
+                verses: [
+                    ["وَما الحَربُ إِلّا ما عَلِمتُم وَذُقتُمُ", "وَما هُوَ عَنها بِالحَديثِ المُرَجَّمِ", "الحرب ليست شعارات حماسية، بل هي دمار حقيقي ذقتم مرارته وويلاته."],
+                    ["مَتى تَبعَثوها تَبعَثوها ذَميمَةً", "وَتَضرَ إِذا ضَرَّيتُموها فَتَضرَمِ", "إذا أشعلتم نار الحرب فلن تستطيعوا إيقافها، وستلتهم الجميع بلا رحمة."],
+                    ["وَمَن يَجعَلِ المَعروفَ في غَيرِ أَهلِهِ", "يَكُن حَمدُهُ ذَمّاً عَلَيهِ وَيَندَمِ", "الحكمة تقتضي وضع الثقة والعطاء في أهلها المستحقين لا في اللئام."],
+                    ["وَمَهما تَكُن عِندَ امرِئٍ مِن خَليقَةٍ", "وَإِن خالَها تَخفى عَلى الناسِ تُعلَمِ", "الشفافية والصدق أساس المجتمع؛ فلا يمكن لأحد إخفاء حقيقته عن الناس طويلاً."]
+                ]
+            },
+            alienation: {
+                crisisName: "أزمة العزوف والعبث الفكري وتضييع العمر",
+                poet: "طرفة بن العبد البكري",
+                muallaqaTitle: "معلقة: لِخَولَةَ أَطلالٌ بِبُرقَةِ ثَهمَدِ",
+                theme: "theme-longing",
+                scene: "longing",
+                aura: "tawhidi",
+                modernProblem: "يعاني كثير من الشباب اليوم من العزوف، التسويف، والشعور بالعبث أمام ضغوط الحياة السريعة دون هدف واضح.",
+                ancientCure: "تُوقظ معلقة طرفة الوعي بقيمة الزمن: العمر كنزٌ ينقص كل ليلة، والإنسان الحقيقي هو من يبادر لفعل المعروف والإنجاز قبل فوات الأوان.",
+                verses: [
+                    ["أَرى العَيشَ كَنزاً ناقِصاً كُلَّ لَيلَةٍ", "وَما تَنقُصِ الأَيّامُ وَالدَهرُ يَنفَدِ", "العمر ثروة تتناقص مع كل يوم يمر، وما ينقص باستمرار لا بد أن ينتهي."],
+                    ["إِذا القَومُ قالوا مَن فَتىً خِلتُ أَنَّني", "عُنيتُ فَلَم أَكسَل وَلَم أَتَبَلَّدِ", "المبادرة الفورية لتحمل المسؤولية عند الأزمات دون تكاسل أو تردد."],
+                    ["سَتُبدي لَكَ الأَيّامُ ما كُنتَ جاهِلاً", "وَيَأتيكَ بِالأَخبارِ مَن لَم تُزَوِّدِ", "التجربة والحياة كفيلتان بكشف الحقائق لمن يتأمل ويتعلم."],
+                    ["لَعَمرُكَ ما الأَيّامُ إِلّا مُعارَةٌ", "فَما استَطَعتَ مِن مَعروفِها فَتَزَوَّدِ", "الحياة أمانة مؤقتة، فاجعل زادك فيها العمل الصالح والأثر الطيب."]
+                ]
+            },
+        <!-- مسرح التشخيص الفكري والحلول من المعلقات -->
+        <section class="poet-stage-box theme-pride" id="crisis-stage"></section>
+    </main>
+
+    <footer class="diwan-footer">
+        <p>المُعلّقات وأزمات العصر — نشاط مادة اللغة العربية | إعداد: [اكتب اسمك هنا] | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const muallaqatSolutions = {
+            identity: {
+                crisisName: "أزمة التبعية الفكرية والأجندات الخارجية",
+                poet: "عمرو بن كلثوم التغلبي",
+                muallaqaTitle: "معلقة: أَلا هُبّي بِصَحنِكِ فَأَصبِحينا",
+                theme: "theme-pride",
+                scene: "pride",
+                aura: "mutanabbi",
+                modernProblem: "في عالمٍ تحاول فيه الأجندات الثقافية والإعلامية إذابة هوية الشباب وجعلهم تابعين بلا جذور، يفقد الإنسان ثقته بتراثه ولغته.",
+                ancientCure: "تُرسّخ معلقة عمرو بن كلثوم مبدأ السيادة الفكرية وعزة النفس: الإنسان الحر لا يرضى بالذل ولا يتبع غيره، بل يصنع مجده وكرامته باستقلالية وثبات.",
+                verses: [
+                    ["أَلا لا يَجهَلَن أَحَدٌ عَلَينا", "فَنَجهَلَ فَوقَ جَهلِ الجاهِلينا", "تحذير حازم لكل من يحاول التعدي على كرامتنا؛ فالرد على الجهل والعدوان يكون أقوى وأشد."],
+                    ["إِذا بَلَغَ الفِطامَ لَنا صَبِيٌّ", "تَخِرُّ لَهُ الجَبابِرُ ساجِدينا", "صورة فنية مهيبة تعبّر عن عزة الأمة التي يتربى أبناؤها على الشموخ منذ الصغر."],
+                    ["وَنَشرَبُ إِن وَرَدنا الماءَ صَفواً", "وَيَشرَبُ غَيرُنا كَدَراً وَطينا", "نأخذ من الحياة والمجد أعلاه وأصفاه، ولا نرضى بالفتات أو التبعية لأحد."],
+                    ["مَلَأنا البَرَّ حَتّى ضاقَ عَنّا", "وَظَهرَ البَحرِ نَملَؤُهُ سَفينا", "الحضور الفاعل والقوة في البر والبحر، لا الانزواء والضعف أمام الأمم."]
+                ]
+            },
+            peace: {
+                crisisName: "أزمة الصراعات المدمرة وضياع السلم بين الشرق والغرب",
+                poet: "زهير بن أبي سلمى",
+                muallaqaTitle: "معلقة: أَمِن أُمِّ أَوفى دِمنَةٌ لَم تَكَلَّمِ",
+                theme: "theme-wisdom",
+                scene: "wisdom",
+                aura: "tarafa",
+                modernProblem: "تشتعل الحروب والاستقطابات اليوم بسبب غياب صوت العقل، وتفضيل المصالح الضيقة على أرواح الأبرياء واستقرار المجتمعات.",
+                ancientCure: "يقدم زهير دستوراً واقعياً للسلام الاجتماعي: الحرب وحشٌ يطحن الجميع بلا استثناء، وبناء الأوطان يقوم على الصدق، العدل، وتحمل المسؤولية.",
+                verses: [
+                    ["وَما الحَربُ إِلّا ما عَلِمتُم وَذُقتُمُ", "وَما هُوَ عَنها بِالحَديثِ المُرَجَّمِ", "الحرب ليست شعارات حماسية، بل هي دمار حقيقي ذقتم مرارته وويلاته."],
+                    ["مَتى تَبعَثوها تَبعَثوها ذَميمَةً", "وَتَضرَ إِذا ضَرَّيتُموها فَتَضرَمِ", "إذا أشعلتم نار الحرب فلن تستطيعوا إيقافها، وستلتهم الجميع بلا رحمة."],
+                    ["وَمَن يَجعَلِ المَعروفَ في غَيرِ أَهلِهِ", "يَكُن حَمدُهُ ذَمّاً عَلَيهِ وَيَندَمِ", "الحكمة تقتضي وضع الثقة والعطاء في أهلها المستحقين لا في اللئام."],
+                    ["وَمَهما تَكُن عِندَ امرِئٍ مِن خَليقَةٍ", "وَإِن خالَها تَخفى عَلى الناسِ تُعلَمِ", "الشفافية والصدق أساس المجتمع؛ فلا يمكن لأحد إخفاء حقيقته عن الناس طويلاً."]
+                ]
+            },
+            alienation: {
+                crisisName: "أزمة العزوف والعبث الفكري وتضييع العمر",
+                poet: "طرفة بن العبد البكري",
+                muallaqaTitle: "معلقة: لِخَولَةَ أَطلالٌ بِبُرقَةِ ثَهمَدِ",
+                theme: "theme-longing",
+                scene: "longing",
+                aura: "tawhidi",
+                modernProblem: "يعاني كثير من الشباب اليوم من العزوف، التسويف، والشعور بالعبث أمام ضغوط الحياة السريعة دون هدف واضح.",
+                ancientCure: "تُوقظ معلقة طرفة الوعي بقيمة الزمن: العمر كنزٌ ينقص كل ليلة، والإنسان الحقيقي هو من يبادر لفعل المعروف والإنجاز قبل فوات الأوان.",
+                verses: [
+                    ["أَرى العَيشَ كَنزاً ناقِصاً كُلَّ لَيلَةٍ", "وَما تَنقُصِ الأَيّامُ وَالدَهرُ يَنفَدِ", "العمر ثروة تتناقص مع كل يوم يمر، وما ينقص باستمرار لا بد أن ينتهي."],
+                    ["إِذا القَومُ قالوا مَن فَتىً خِلتُ أَنَّني", "عُنيتُ فَلَم أَكسَل وَلَم أَتَبَلَّدِ", "المبادرة الفورية لتحمل المسؤولية عند الأزمات دون تكاسل أو تردد."],
+                    ["سَتُبدي لَكَ الأَيّامُ ما كُنتَ جاهِلاً", "وَيَأتيكَ بِالأَخبارِ مَن لَم تُزَوِّدِ", "التجربة والحياة كفيلتان بكشف الحقائق لمن يتأمل ويتعلم."],
+                    ["لَعَمرُكَ ما الأَيّامُ إِلّا مُعارَةٌ", "فَما استَطَعتَ مِن مَعروفِها فَتَزَوَّدِ", "الحياة أمانة مؤقتة، فاجعل زادك فيها العمل الصالح والأثر الطيب."]
+                ]
+            },
+            merit: {
+                crisisName: "أزمة الاستسلام للظروف والشكوى من المجتمع",
+                poet: "عنترة بن شداد العبسي",
+                muallaqaTitle: "معلقة: هَل غادَرَ الشُّعَراءُ مِن مُتَرَدَّمِ",
+                theme: "theme-pride",
+                scene: "pride",
+                aura: "antara",
+                modernProblem: "يلقي البعض فشلهم على الظروف أو البيئة، ويستسلمون للإحباط بدلاً من بناء قدراتهم الذاتية.",
+                ancientCure: "يُثبت عنترة أن الإنسان يصنع قيمته بعلمه وإرادته وإنجازه في الميدان، فينتزع احترام الجميع مهما كانت البدايات صعبة.",
+                verses: [
+                    ["هَلّا سَأَلتِ الخَيلَ يا ابنَةَ مالِكٍ", "إِن كُنتِ جاهِلَةً بِما لَم تَعلَمي", "الإنجاز العملي في الميدان هو البرهان الحقيقي على كفاءة الإنسان لا الكلام."],
+                    ["يُخبِركِ مَن شَهِدَ الوَقيعَةَ أَنَّني", "أَغشى الوَغى وَأَعِفُّ عِندَ المَغنَمِ", "الجمع بين الشجاعة في مواجهة التحديات والنزاهة والترفع عن الأطماع."],
+                    ["وَلَقَد أَبيتُ عَلى الطَوى وَأَظَلُّهُ", "حَتّى أَنالَ بِهِ كَريمَ المَأكَلِ", "الصبر على التعب والمشقة في سبيل تحقيق نجاح شريف ومستقل."]
+                ]
+            },
+            materialism: {
+                crisisName: "أزمة طغيان المادة والقلق الوجودي المعاصر",
+                poet: "لبيد بن ربيعة العامري",
+                muallaqaTitle: "معلقة: عَفَتِ الدِّيارُ مَحَلُّها فَمُقامُها",
+                theme: "theme-exile",
+                scene: "exile",
+                aura: "maarri",
+                modernProblem: "أدى الهوس بالماديات والمظاهر الزائفة في العصر الحديث إلى قلق نفسي دائم وشعور بالفراغ الروحي.",
+                ancientCure: "تُعيد معلقة لبيد التوازن الروحي للإنسان بتذكيره بحقيقة الفناء، وأن الثروات والمظاهر ودائع مؤقتة، بينما الجوهر والأخلاق هما الباقيان.",
+                verses: [
+                    ["أَلا كُلُّ شَيءٍ ما خَلا اللَهَ باطِلُ", "وَكُلُّ نَعيمٍ لا مَحالَةَ زائِلُ", "حقيقة كونية كبرى: كل ما سوى الله فاني، وكل متاع مادي إلى زوال."],
+                    ["وَما المالُ وَالأَهلونَ إِلّا وَدائِعٌ", "وَلا بُدَّ يَوماً أَن تُرَدَّ الوَدائِعُ", "الثروات والمقتنيات أمانات مؤقتة بيد الإنسان فلا ينبغي أن تستعبده."],
+                    ["وَكُلُّ امرِئٍ يَوماً سَيَعلَمُ سَعيَهُ", "إِذا كُشِفَت عِندَ الإِلَهِ المَحاصِلُ", "المسؤولية الفردية: كل إنسان سيحصد نتيجة عمله ونيته في النهاية."]
+                ]
+            }
+        };
+
+        let activeCrisisKey = 'identity';
+
+        function loadCrisis(key, tabEl) {
+            activeCrisisKey = key;
+            if (tabEl) {
+                document.querySelectorAll('.crisis-tab').forEach(t => t.classList.remove('active'));
+                tabEl.classList.add('active');
+            }
+            renderCrisisStage();
+        }
+
+        function renderCrisisStage() {
+            const item = muallaqatSolutions[activeCrisisKey];
+            const stage = document.getElementById('crisis-stage');
+            if (!stage || !item) return;
+
+            stage.className = `poet-stage-box ${item.theme}`;
+            if (typeof applyScreenAura === 'function') {
+                applyScreenAura(item.aura);
+            }
+
+            const sceneHtml = (typeof buildKineticScene === 'function') ? buildKineticScene(item.scene) : '';
+
+            const versesHtml = item.verses.map((v, idx) => `
+                <div class="bayt-unit animated-bayt" style="animation-delay: ${idx * 0.15}s;">
+                    <div class="bayt" onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block' ? 'none' : 'block')">
+                        <span class="sadr">${v[0]}</span>
+                        <span class="bayt-star">✦</span>
+                        <span class="ajuz">${v[1]}</span>
+                    </div>
+                    <div class="bayt-explain">
+                        <strong>📖 شرح البيت:</strong> ${v[2]}
+                    </div>
+                </div>
+            `).join('');
+
+            stage.innerHTML = `
+                ${sceneHtml}
+                <div style="border-bottom: 1px dashed var(--gold-dim); padding-bottom: 14px; margin-bottom: 18px;">
+                    <span class="poem-tag" style="margin-bottom: 8px; display: inline-block;">${item.poet}</span>
+                    <h2 style="color: #d4af37; font-size: 1.75rem;">${item.crisisName}</h2>
+                </div>
+
+                <div class="diagnosis-card">
+                    <div class="diag-box">
+                        <strong style="color: #f87171; display: block; margin-bottom: 6px; font-size: 1.1rem;">⚠ تشخيص الأزمة المعاصرة:</strong>
+                        <p style="color: #f4eedc; font-size: 1.02rem; line-height: 1.75;">${item.modernProblem}</p>
+                    </div>
+                    <div class="diag-box">
+                        <strong style="color: #4ade80; display: block; margin-bottom: 6px; font-size: 1.1rem;">💡 العلاج الفكري من المعلقة:</strong>
+                        <p style="color: #f4eedc; font-size: 1.02rem; line-height: 1.75;">${item.ancientCure}</p>
+                    </div>
+                </div>
+
+                <article class="poem-card active-read" style="cursor: default; margin-bottom: 0; background: rgba(15, 13, 10, 0.82); backdrop-filter: blur(4px);">
+                    <div class="poem-header">
+                        <h3>${item.muallaqaTitle}</h3>
+                        <span class="poem-tag">انقر على أي بيت لكشف معناه</span>
+                    </div>
+                    ${versesHtml}
+                </article>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCrisisStage();
+        });
+    </script>
+</body>
+</html>

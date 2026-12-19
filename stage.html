@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سُوقُ عُكاظ التفاعلي | مساجلة الأدب العربي</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .okaz-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(12, 11, 9, 0.85);
+            border: 1px solid var(--gold-royal);
+            border-radius: 14px;
+            padding: 14px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        }
+        .okaz-badge-rank {
+            background: linear-gradient(145deg, #e5c158, #b58e22);
+            color: #0c0b09;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .poets-stage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .poet-card-btn {
+            background: linear-gradient(155deg, #211b13, #110e0a);
+            border: 1px solid var(--gold-dim);
+            border-bottom: 4px solid var(--gold-royal);
+            border-radius: 16px;
+            padding: 22px 14px;
+            color: var(--ivory-text);
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .poet-card-btn:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 14px 28px rgba(212, 175, 55, 0.28);
+        }
+        .poet-card-btn .icon-crown {
+            font-size: 2rem;
+            color: var(--gold-royal);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .duel-box {
+            margin-top: 24px;
+            padding: 22px;
+            background: rgba(12, 11, 9, 0.82);
+            border: 1px solid var(--gold-dim);
+            border-right: 5px solid var(--gold-royal);
+            border-radius: 14px;
+            text-align: right;
+        }
+        .duel-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="diwan-header">
+        <div class="brand-title">
+            <span style="font-size: 1.8rem; color: #d4af37;">۞</span>
+            <h1>ديوان الروائع الخالدة</h1>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html">أطلس الحياة والشعر</a>
+            <a href="stage.html" style="background: #d4af37; color: #0c0b09;">سُوقُ عُكاظ التفاعلي</a>
+            <a href="muallaqat.html">المُعلّقات وأزمات العصر</a>
+            <a href="arabic-day.html">اليوم العالمي للضاد ✦</a>
+        </nav>
+    </header>
+
+    <div class="poetry-ticker">
+        <div class="ticker-content">
+            ✦ مَرحَباً بِكُم في سُوقِ عُكاظ التّفاعُليّ: حَيثُ يَلتَقي فُحولُ الجاهِليّةِ وَالعَبّاسيّينَ في مِضمارِ الفَصاحَةِ وَالبَيان ✦
+        </div>
+    </div>
+
+    <main class="atlas-dashboard">
+        <div class="okaz-hud">
+            <div>
+                <strong style="color: #d4af37; font-size: 1.15rem;">⚖ مِيزانُ الفَصاحَةِ في سُوقِ عُكاظ:</strong>
+                <span id="okaz-score" style="color: #fff; font-weight: bold; margin-right: 8px; font-size: 1.15rem;">0 نقطة</span>
+            </div>
+            <div>
+                <span style="color: #b8ad94; margin-left: 8px;">الرُّتبةُ الأدبيّة:</span>
+                <span id="okaz-rank" class="okaz-badge-rank">مُتذوّقٌ ناشئ</span>
+            </div>
+        </div>
+
+        <section class="poet-stage-box theme-pride" id="okaz-arena">
+            <div id="step-poets">
+                <div class="ornament-divider" style="margin-top: 0;">۞ ❖ ۞</div>
+                <h2 style="color: #d4af37; font-size: 1.95rem; text-align: center; margin-bottom: 8px;">اختر شاعراً لاستحضارِ مَجلسِهِ في عُكاظ</h2>
+                <p style="color: #b8ad94; text-align: center; font-size: 1.1rem;">
+                    يتبدّلُ إيقاعُ المسرحِ وإطارُ الشّاشةِ مع كلِّ شاعرٍ تختارُه، وتنكشفُ قصائدُه بالإنشادِ البصريِّ التفاعلي:
+                </p>
+
+                <div class="poets-stage-grid">
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('mutanabbi')">
+                        <span class="icon-crown">👑</span>
+                        <h3 style="color: #d4af37;">أبو الطيب المتنبي</h3>
+                        <small style="color: #b8ad94;">الحكمة والشموخ • العصر العباسي</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('imru')">
+                        <span class="icon-crown">🌙</span>
+                        <h3 style="color: #d4af37;">امرؤ القيس</h3>
+                        <small style="color: #b8ad94;">أمير الشعراء • العصر الجاهلي</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('antara')">
+                        <span class="icon-crown">⚔</span>
+                        <h3 style="color: #d4af37;">عنترة بن شداد</h3>
+                        <small style="color: #b8ad94;">الفروسية والعشق • العصر الجاهلي</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('tarafa')">
+                        <span class="icon-crown">🕯</span>
+                        <h3 style="color: #d4af37;">طرفة بن العبد</h3>
+                        <small style="color: #b8ad94;">فتى المعلقات • العصر الجاهلي</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('muraqqish')">
+                        <span class="icon-crown">🥀</span>
+                        <h3 style="color: #d4af37;">المرقش الأكبر</h3>
+                        <small style="color: #b8ad94;">شهيد الفراق • العصر الجاهلي</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('zuhayr')">
+                        <span class="icon-crown">⚖</span>
+                        <h3 style="color: #d4af37;">زهير بن أبي سلمى</h3>
+                        <small style="color: #b8ad94;">حكيم الجاهلية • شاعر السلم</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('abutammam')">
+                        <span class="icon-crown">🔥</span>
+                        <h3 style="color: #d4af37;">أبو تمام الطائي</h3>
+                        <small style="color: #b8ad94;">صانع المعاني • العصر العباسي</small>
+                    </div>
+                    <div class="poet-card-btn" onclick="enterOkazCouncil('buhturi')">
+                        <span class="icon-crown">🏛</span>
+                        <h3 style="color: #d4af37;">أبو عبادة البحتري</h3>
+                        <small style="color: #b8ad94;">سلاسل الذهب • العصر العباسي</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-reveal" style="display: none;"></div>
+        </section>
+    </main>
+
+    <footer class="diwan-footer">
+        <p>سُوقُ عُكاظ التفاعلي — نشاط مادة اللغة العربية | إعداد: حسن حيدر ناجح | 2026</p>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        const okazPoets = {
+            mutanabbi: {
+                name: "أبو الطيب المتنبي",
+                era: "العصر العباسي • حكيم الشعراء",
+                theme: "theme-pride",
+                scene: "pride",
+                bio: "شاعر العربية الأكبر؛ جمع بين شموخ الفارس وفلسفة الحكيم وعزة النفس التي لا تنكسر.",
+                poems: [
+                    {
+                        label: "الفخر والشموخ",
+                        title: "الخيلُ والليلُ والبيداءُ تعرفني",
+                        verses: [
+                            ["الخَيلُ وَاللَيلُ وَالبَيداءُ تَعرِفُني", "وَالسَيفُ وَالرُمحُ وَالقِرطاسُ وَالقَلَمُ", "يعتز بفروسيته في الليل والصحراء، وببراعته في القتال والأدب والكتابة."],
+                            ["أَنا الَّذي نَظَرَ الأَعمى إِلى أَدَبي", "وَأَسمَعَت كَلِماتي مَن بِهِ صَمَمُ", "مبالغة بليغة؛ أي أن قوة شعره وشهرته يدركها الأعمى ويسمعه الأصم."],
+                            ["إِذا رَأَيتَ نُيوبَ اللَيثِ بارِزَةً", "فَلا تَظُنَّنَّ أَنَّ اللَيثَ يَبتَسِمُ", "ظهور أنياب الأسد علامة على الهجوم والافتراس وليست ابتسامة رضا."]
+                        ],
+                        duel: {
+                            q: "أكمل عجز بيت المتنبي: «أنا الذي نظر الأعمى إلى أدبي * وأسمعت كلماتي من به .....»؟",
+                            opts: ["صَمَمُ", "نَدَمُ", "كَرَمُ"],
+                            ans: 0
+                        }
+                    },
+                    {
+                        label: "الحكمة والعزيمة",
+                        title: "على قدرِ أهلِ العزمِ تأتي العزائمُ",
+                        verses: [
+                            ["عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ", "وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ", "الإنجازات العظيمة تتحقق بقدر إرادة أصحابها، والعطاء الكبير يليق بأهل الكرم."],
+                            ["وَتَعظُمُ في عَينِ الصَغيرِ صِغارُها", "وَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ", "صاحب الهمة الضعيفة يرى الأمور الصغيرة صعبة، بينما يرى العظيم المصاعب هينة."],
+                            ["وَإِذا كانتِ النُفوسُ كِباراً", "تَعِبَت في مُرادِها الأَجسامُ", "صاحب النفس الطموحة يتعب جسده في السعي لتحقيق أهدافه الكبرى."]
+                        ],
+                        duel: {
+                            q: "ما ضد (صِغارُها) في قول المتنبي: «وتعظم في عين الصغير صغارها»؟",
+                            opts: ["عَظائِمُها", "قَليلُها", "بَعيدُها"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            imru: {
+                name: "امرؤ القيس الكندي",
+                era: "العصر الجاهلي • أمير الشعراء",
+                theme: "theme-longing",
+                scene: "longing",
+                bio: "صاحب أول المعلقات؛ برع في تصوير الليل الطويل، والوفاء للذكريات، ومواساة الغريب في غربته.",
+                poems: [
+                    {
+                        label: "مناجاة الليل",
+                        title: "وَلَيلٍ كَمَوجِ البَحرِ أَرخى سُدولَهُ",
+                        verses: [
+                            ["وَلَيلٍ كَمَوجِ البَحرِ أَرخى سُدولَهُ", "عَلَيَّ بِأَنواعِ الهُمومِ لِيَبتَلي", "يشبّه الليل بأمواج البحر المتلاطمة التي تغمره بالهموم لاختبار صبره."],
+                            ["فَقُلتُ لَهُ لَمّا تَمَطّى بِصُلبِهِ", "وَأَردَفَ أَعجازاً وَناءَ بِكَلكَلِ", "يخاطب الليل الذي طال وثقل عليه كأنه كائن ضخم يرفض الرحيل."],
+                            ["أَلا أَيُّها اللَيلُ الطَويلُ أَلا انجَلي", "بِصُبحٍ وَما الإِصباحُ مِنكَ بِأَمثَلِ", "يطلب من الليل أن ينكشف بالصبح، رغم أن نهاره مليء بالهموم أيضاً."]
+                        ],
+                        duel: {
+                            q: "ما معنى (سُدولَهُ) في قول امرئ القيس: «وليل كموج البحر أرخى سدوله»؟",
+                            opts: ["ستائره وظلامه", "نجومه اللامعة", "رياحه الباردة"],
+                            ans: 0
+                        }
+                    },
+                    {
+                        label: "الغربة والأنس",
+                        title: "أَجارَتَنا إِنَّ الخُطوبَ تَنوبُ",
+                        verses: [
+                            ["أَجارَتَنا إِنَّ الخُطوبَ تَنوبُ", "وَإِنّي مُقيمٌ ما أَقامَ عَسيبُ", "يخاطب قبر امرأة غريبة دفنت بجانبه عند جبل عسيب في غربته."],
+                            ["أَجارَتَنا إِنّا غَريبانِ هاهُنا", "وَكُلُّ غَريبٍ لِلغَريبِ نَسيبُ", "حكمة إنسانية خالدة: الغريب يشعر بالقرابة والأنس مع الغريب مثله."]
+                        ],
+                        duel: {
+                            q: "أكمل حكمة امرئ القيس: «أجارتنا إنّا غريبان هاهنا * وكلُّ غريبٍ للغريبِ .....»؟",
+                            opts: ["نَسيبُ", "حَبيبُ", "قَريبُ"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            antara: {
+                name: "عنترة بن شداد العبسي",
+                era: "العصر الجاهلي • فارس العرب",
+                theme: "theme-pride",
+                scene: "pride",
+                bio: "فارس المعلقة الذهبية؛ جسّد أسمى معاني الكرامة وعزة النفس، والوفاء العفيف لمحبوبته عبلة.",
+                poems: [
+                    {
+                        label: "عزة النفس",
+                        title: "لا تَسقِني ماءَ الحَياةِ بِذِلَّةٍ",
+                        verses: [
+                            ["لا تَسقِني ماءَ الحَياةِ بِذِلَّةٍ", "بَل فاسقِني بِالعِزِّ كَأسَ الحَنظَلِ", "يرفض النعيم إذا كان ثمنه الذل، ويفضّل مرارة الحنظل مع الكرامة."],
+                            ["ماءُ الحَياةِ بِذِلَّةٍ كَجَهَنَّمٍ", "وَجَهَنَّمٌ بِالعِزِّ أَطيَبُ مَنزِلِ", "العيش المهين عذاب حقيقي، بينما الشدائد مع العزة تتحول إلى راحة."]
+                        ],
+                        duel: {
+                            q: "بماذا فضّل عنترة أن يُسقى بدلاً من ماء الحياة مع الذل؟",
+                            opts: ["بكأس الحنظل مع العز", "بالعسل المصفى", "بماء المطر"],
+                            ans: 0
+                        }
+                    },
+                    {
+                        label: "الفروسية والوفاء",
+                        title: "وَلَقَد ذَكَرتُكِ وَالرِماحُ نَواهِلٌ",
+                        verses: [
+                            ["وَلَقَد ذَكَرتُكِ وَالرِماحُ نَواهِلٌ", "مِنّي وَبيضُ الهِندِ تَقطُرُ مِن دَمي", "يتذكر محبوبته عبلة في قلب المعركة والسيوف والرماح تحيط به."],
+                            ["فَوَدِدتُ تَقبيلَ السُيوفِ لِأَنَّها", "لَمَعَت كَبارِقِ ثَغرِكِ المُتَبَسِّمِ", "أحبّ لمعان سيوف الأعداء لأن بريقها ذكّره بابتسامة محبوبته المشرقة."]
+                        ],
+                        duel: {
+                            q: "ما المقصود بـ (بيض الهند) في شعر عنترة؟",
+                            opts: ["السيوف المصنوعة في الهند", "الخيل البيضاء", "الدروع الفضية"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            tarafa: {
+                name: "طرفة بن العبد البكري",
+                era: "العصر الجاهلي • فتى المعلقات",
+                theme: "theme-wisdom",
+                scene: "wisdom",
+                bio: "أصغر شعراء المعلقات سناً وأعمقهم حكمةً في قيمة الوقت ومواجهة ظلم ذوي القربى.",
+                poems: [
+                    {
+                        label: "قيمة الوقت",
+                        title: "أَرى العَيشَ كَنزاً ناقِصاً كُلَّ لَيلَةٍ",
+                        verses: [
+                            ["أَرى العَيشَ كَنزاً ناقِصاً كُلَّ لَيلَةٍ", "وَما تَنقُصِ الأَيّامُ وَالدَهرُ يَنفَدِ", "العمر كنز ينقص كل ليلة، وما تنقصه الأيام لا بد أن ينتهي."],
+                            ["سَتُبدي لَكَ الأَيّامُ ما كُنتَ جاهِلاً", "وَيَأتيكَ بِالأَخبارِ مَن لَم تُزَوِّدِ", "الأيام كفيلة بكشف الحقائق التي كنت تجهلها دون أن تسأل عنها."]
+                        ],
+                        duel: {
+                            q: "بماذا شبّه طرفة بن العبد عمر الإنسان في بيته؟",
+                            opts: ["بالكنز الذي ينقص كل ليلة", "بالنهر الجاري", "بالنجم البعيد"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            muraqqish: {
+                name: "المرقش الأكبر",
+                era: "العصر الجاهلي • شهيد الوجد والفراق",
+                theme: "theme-longing",
+                scene: "longing",
+                bio: "أحد أصدق عشاق العرب في الجاهلية؛ أحب ابنة عمه أسماء، فلما فرّق الدهر بينهما سقم جسده ومات كمداً من الفراق.",
+                poems: [
+                    {
+                        label: "لوعة الفراق",
+                        title: "هَل بِالدِيارِ أَن تُجيبَ صَمَم",
+                        verses: [
+                            ["هَل بِالدِيارِ أَن تُجيبَ صَمَم", "لَو كانَ رَسمٌ ناطِقاً كَلَّم", "يتساءل بحسرة عن الديار الخالية التي رحلت عنها أسماء ولم تعد تجيب."],
+                            ["فَإِن يَكُ شَطَّت بِأَسماءَ دارٌ", "فَإِنَّ الهَوى في الفُؤادِ مُقيمُ", "رغم بُعد المسافة وفراق محبوبته، يؤكد أن حبها باقٍ في قلبه لا يزول."],
+                            ["وَلَيسَ يَزولُ الهَوى عَن مُحِبٍّ", "إِلى أَن يُواري العِظامَ الرَّميمُ", "عهد الوفاء الأبدي: لا يزول الحب الصادق من قلب المحب حتى يدفن في التراب."]
+                        ],
+                        duel: {
+                            q: "ما معنى (الرَّميمُ) في قول المرقش: «إلى أن يواري العظامَ الرَّميمُ»؟",
+                            opts: ["التراب والبِلى", "القصر العالي", "النهر العذب"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            zuhayr: {
+                name: "زهير بن أبي سلمى",
+                era: "العصر الجاهلي • حكيم الشعراء",
+                theme: "theme-wisdom",
+                scene: "wisdom",
+                bio: "شاعر الحوليات وصاحب معلقة السلم الاجتماعي؛ اشتهر بحكمته الرصينة ونبذه للحروب والفتن.",
+                poems: [
+                    {
+                        label: "السلم والحكمة",
+                        title: "وَما الحَربُ إِلّا ما عَلِمتُم وَذُقتُمُ",
+                        verses: [
+                            ["وَما الحَربُ إِلّا ما عَلِمتُم وَذُقتُمُ", "وَما هُوَ عَنها بِالحَديثِ المُرَجَّمِ", "الحرب حقيقة مؤلمة جربتم ويلاتها، وليست مجرد ظنون أو أخبار تُروى."],
+                            ["لِسانُ الفَتى نِصفٌ وَنِصفٌ فُؤادُهُ", "فَلَم يَبقَ إِلّا صورَةُ اللَّحمِ وَالدَّمِ", "قيمة الإنسان الحقيقية تكمن في فصاحة لسانه وسلامة قلبه وعقله."]
+                        ],
+                        duel: {
+                            q: "أكمل حكمة زهير: «لسان الفتى نصفٌ ونصفٌ .....»؟",
+                            opts: ["فؤادُهُ", "سلاحُهُ", "مالُهُ"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            abutammam: {
+                name: "أبو تمام الطائي",
+                era: "العصر العباسي • أمير البيان",
+                theme: "theme-pride",
+                scene: "pride",
+                bio: "صاحب قصيدة «السيف أصدق أنباءً من الكتب»؛ اشتهر بعمق المعاني وجزالة الألفاظ ورقة الغزل العفيف.",
+                poems: [
+                    {
+                        label: "صدق المودة",
+                        title: "نَقِّل فُؤادَكَ حَيثُ شِئتَ مِنَ الهَوى",
+                        verses: [
+                            ["نَقِّل فُؤادَكَ حَيثُ شِئتَ مِنَ الهَوى", "ما الحُبُّ إِلّا لِلحَبيبِ الأَوَّلِ", "المحبة الصادقة والأولى تبقى راسخة في القلب مهما تنقل الإنسان."],
+                            ["كَم مَنزِلٍ في الأَرضِ يَألَفُهُ الفَتى", "وَحَنينُهُ أَبَداً لِأَوَّلِ مَنزِلِ", "مهما سكن الإنسان من ديار جميلة، يظل حنينه الدائم لموطنه الأول."]
+                        ],
+                        duel: {
+                            q: "إلى أي شيء يظل حنين الفتى دائماً كما يصف أبو تمام؟",
+                            opts: ["لأوّلِ مَنزلِ", "للمال والجاه", "للأسفار البعيدة"],
+                            ans: 0
+                        }
+                    }
+                ]
+            },
+            buhturi: {
+                name: "أبو عبادة البحتري",
+                era: "العصر العباسي • صاحب سلاسل الذهب",
+                theme: "theme-exile",
+                scene: "exile",
+                bio: "يُلقّب شعره بـ «سلاسل الذهب» لعذوبته وموسيقاه؛ خلد آثار الحضارة في سينيته الشهيرة عن إيوان كسرى.",
+                poems: [
+                    {
+                        label: "عبرة التاريخ",
+                        title: "صُنتُ نَفسي عَمّا يُدَنِّسُ نَفسي",
+                        verses: [
+                            ["صُنتُ نَفسي عَمّا يُدَنِّسُ نَفسي", "وَتَرَفَّعتُ عَن جَدا كُلِّ جِبسِ", "يرفع نفسه بكرامة عن كل ما يشينها، ويترفع عن عطايا اللئام."],
+                            ["وَتَماسَكتُ حينَ زَعزَعَني الدَّهرُ", "التِماساً مِنهُ لِتَعسي وَنَكسي", "ثبتَ بعزة نفس حين حاولت مصائب الزمن إضعافه وكسر إرادته."]
+                        ],
+                        duel: {
+                            q: "عمَّ صان البحتري نفسه في مطلع سينيته الشهيرة؟",
+                            opts: ["عمّا يُدنِّسُ نفسه", "عن قول الشعر", "عن السفر والترحال"],
+                            ans: 0
+                        }
+                    }
+                ]
+            }
+        };
+        let okazPoints = 0;
+        let activeOkazPoet = null;
+        let activeOkazPoemIdx = 0;
+
+        function enterOkazCouncil(poetKey) {
+            activeOkazPoet = poetKey;
+            activeOkazPoemIdx = 0;
+
+            const poet = okazPoets[poetKey];
+            const arena = document.getElementById('okaz-arena');
+            arena.className = `poet-stage-box ${poet.theme}`;
+
+            if (typeof applyScreenAura === 'function') {
+                applyScreenAura(poetKey in literaryPersonas ? poetKey : 'mutanabbi');
+            }
+
+            document.getElementById('step-poets').style.display = 'none';
+            const reveal = document.getElementById('step-reveal');
+            reveal.style.display = 'block';
+
+            renderOkazCouncil();
+        }
+
+        function switchOkazPoem(idx) {
+            activeOkazPoemIdx = idx;
+            renderOkazCouncil();
+        }
+
+        function renderOkazCouncil() {
+            const poet = okazPoets[activeOkazPoet];
+            const poem = poet.poems[activeOkazPoemIdx];
+            const reveal = document.getElementById('step-reveal');
+            const sceneHtml = (typeof buildKineticScene === 'function') ? buildKineticScene(poet.scene) : '';
+
+            const tabsHtml = poet.poems.map((p, idx) => `
+                <button type="button" class="filter-btn ${idx === activeOkazPoemIdx ? 'active' : ''}" onclick="switchOkazPoem(${idx})">
+                    ✦ ${p.label}
+                </button>
+            `).join('');
+
+            const versesHtml = poem.verses.map((v, idx) => `
+                <div class="bayt-unit animated-bayt" style="animation-delay: ${idx * 0.22}s;">
+                    <div class="bayt" onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block' ? 'none' : 'block')">
+                        <span class="sadr">${v[0]}</span>
+                        <span class="bayt-star">✦</span>
+                        <span class="ajuz">${v[1]}</span>
+                    </div>
+                    <div class="bayt-explain">
+                        <strong>📖 شرح البيت:</strong> ${v[2]}
+                    </div>
+                </div>
+            `).join('');
+
+            const optsHtml = poem.duel.opts.map((opt, i) => `
+                <button type="button" class="filter-btn" onclick="solveOkazDuel(${i}, ${poem.duel.ans}, this)">${opt}</button>
+            `).join('');
+
+            reveal.innerHTML = `
+                ${sceneHtml}
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px dashed var(--gold-dim); padding-bottom:14px; margin-bottom:15px;">
+                    <div>
+                        <h2 style="color:#d4af37; font-size:1.7rem;">${poet.name}</h2>
+                        <span style="color:#f3d266; font-size:0.95rem;">${poet.era}</span>
+                    </div>
+                    <button type="button" class="filter-btn" onclick="exitOkazCouncil()">↩ العودة لمجلس الشعراء</button>
+                </div>
+
+                <p style="color:#f4eedc; margin-bottom:18px; font-size:1.05rem;">${poet.bio}</p>
+
+                <div class="controls-bar" style="margin-bottom:18px;">
+                    ${tabsHtml}
+                    <button type="button" class="filter-btn" onclick="revealAllOkazMeanings()">📖 كشف جميع الشروحات</button>
+                    <button type="button" class="filter-btn" onclick="renderOkazCouncil()">🔄 إعادة الإنشاد</button>
+                </div>
+
+                <article class="poem-card active-read" style="cursor:default; background:rgba(15, 13, 10, 0.82); backdrop-filter:blur(4px);">
+                    <div class="poem-header">
+                        <h3>${poem.title}</h3>
+                        <span class="poem-tag">${poem.label}</span>
+                    </div>
+                    ${versesHtml}
+                </article>
+
+                <div class="duel-box">
+                    <p style="color:#d4af37; font-size:1.15rem; font-weight:bold;">🎯 مساجلة الفصاحة: ${poem.duel.q}</p>
+                    <div class="duel-options">${optsHtml}</div>
+                    <div id="duel-feedback" style="margin-top:12px; font-weight:bold; font-size:1.05rem;"></div>
+                </div>
+            `;
+        }
+
+        function revealAllOkazMeanings() {
+            document.querySelectorAll('#step-reveal .bayt-explain').forEach(el => {
+                el.style.display = 'block';
+            });
+        }
+
+        function solveOkazDuel(selected, correct, btn) {
+            const fb = document.getElementById('duel-feedback');
+            if (btn.parentElement.dataset.answered) return;
+
+            if (selected === correct) {
+                btn.parentElement.dataset.answered = "true";
+                btn.style.background = "#166534";
+                btn.style.color = "#fff";
+                btn.style.borderColor = "#4ade80";
+                okazPoints += 10;
+                updateOkazRank();
+                fb.style.color = "#4ade80";
+                fb.innerText = "✔ أحسنت! أضفت 10 نقاط إلى ميزان فصاحتك في سوق عكاظ.";
+            } else {
+                btn.style.background = "#991b1b";
+                btn.style.color = "#fff";
+                fb.style.color = "#f87171";
+                fb.innerText = "⚠ إجابة غير دقيقة، تأمل الأبيات في الأعلى وحاول مجدداً.";
+            }
+        }
+
+        function updateOkazRank() {
+            document.getElementById('okaz-score').innerText = `${okazPoints} نقطة`;
+            const rankEl = document.getElementById('okaz-rank');
+            if (okazPoints >= 50) rankEl.innerText = "👑 أميرُ البيان في عُكاظ";
+            else if (okazPoints >= 30) rankEl.innerText = "⚔ ناقدُ سُوقِ عُكاظ";
+            else if (okazPoints >= 10) rankEl.innerText = "✒ أديبٌ مُتمكّن";
+        }
+
+        function exitOkazCouncil() {
+            document.getElementById('step-reveal').style.display = 'none';
+            document.getElementById('step-poets').style.display = 'block';
+            const arena = document.getElementById('okaz-arena');
+            arena.className = 'poet-stage-box theme-pride';
+        }
+    </script>
+    
+</body>
+</html>

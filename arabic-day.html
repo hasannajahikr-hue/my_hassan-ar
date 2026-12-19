@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أطلس البيان والمخطوطات التاريخية | اليوم العالمي للغة الضاد</title>
+    
+    <!-- استدعاء الخطوط العربية التراثية الحقيقية في أعلى الصفحة لتعمل فوراً -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="diwan-header">
+        <div class="brand-title">
+            <span style="font-size: 1.8rem; color: #d4af37;">۞</span>
+            <h1>ديوان الروائع الخالدة</h1>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html">أطلس الحياة والشعر</a>
+            <a href="stage.html">سُوقُ عُكاظ التفاعلي</a>
+            <a href="muallaqat.html">المُعلّقات وأزمات العصر</a>
+            <a href="arabic-day.html">اليوم العالمي للضاد ✦</a>
+        </nav>
+    </header>
+
+    <div class="poetry-ticker">
+        <div class="ticker-content">
+            ✦ إِنَّ الَّذِي مَلَأَ اللُّغَاتِ مَحَاسِنًا جَعَلَ الْجَمَالَ وَسِرَّهُ فِي الضَّادِ ✦ &nbsp;&nbsp;&nbsp;&nbsp; ✦ كُلُّ عَامٍ وَلُغَتُنَا الْعَرَبِيَّةُ تَسْمُو بِالْبَيَانِ وَالْفَصَاحَةِ وَالْأَصَالَةِ ✦
+        </div>
+    </div>
+
+    <main class="atlas-dashboard">
+        <div style="text-align: center; margin-bottom: 28px;">
+            <h2 style="color: #d4af37; font-size: 2.05rem; margin-bottom: 10px; letter-spacing: 0.5px;">۞ أطلسُ البيانِ والنّثرِ العربيِّ القديم ۞</h2>
+            <p style="color: #b8ad94; font-size: 1.12rem; max-width: 820px; margin: 0 auto; line-height: 1.8;">
+                احتفاءً باليوم العالمي للغة العربية ومطلع العام الجديد؛ اختر أحد أئمة البيان ثم تنقّل بين جوانب الحياة الأربعة (استخدم المسطرة الذكية لتسليط الضوء البصري على العبارات).
+            </p>
+        </div>
+
+        <!-- شريط اختيار أئمة النثر الخمسة -->
+        <div class="poets-selector-bar">
+            <div class="poet-tab active" onclick="loadProseAtlas('jahiz', this)">
+                <h3>أبو عثمان الجاحظ</h3>
+                <span>إمام البيان • 4 روائع</span>
+            </div>
+            <div class="poet-tab" onclick="loadProseAtlas('muqaffa', this)">
+                <h3>عبد الله بن المقفع</h3>
+                <span>حكيم النثر • 4 روائع</span>
+            </div>
+            <div class="poet-tab" onclick="loadProseAtlas('tawhidi', this)">
+                <h3>أبو حيان التوحيدي</h3>
+                <span>فيلسوف الأدباء • 4 روائع</span>
+            </div>
+            <div class="poet-tab" onclick="loadProseAtlas('hamadhani', this)">
+                <h3>بديع الزمان الهمذاني</h3>
+                <span>مبدع المقامات • 4 روائع</span>
+            </div>
+            <div class="poet-tab" onclick="loadProseAtlas('maarri', this)">
+                <h3>أبو العلاء المعري</h3>
+                <span>رهين المحبسين • 4 روائع</span>
+            </div>
+        </div>
+
+        <!-- مسرح النثر البصري الحي -->
+        <section class="poet-stage-box theme-pride" id="prose-stage"></section>
+        <!-- ديوان نقش المخطوطات والشهادات التاريخية الخمس -->
+        <section class="greeting-studio" style="margin-top: 40px;">
+            <h2 style="color: #d4af37; font-size: 1.85rem; margin-bottom: 8px;">✒ ديوانُ نَقشِ المخطوطاتِ التاريخيّةِ للغةِ الضّاد</h2>
+            <p style="color: #b8ad94; font-size: 1.08rem; max-width: 780px; margin: 0 auto;">
+                اختر الحقبة التاريخية ليتبدل رسم الخط العربي الحقيقي وإطار المخطوطة وختمها، وانقش شهادة تهنئة باسم أستاذك أو زميلك:
+            </p>
+
+            <div class="greeting-inputs">
+                <input type="text" id="guest-name" class="gold-input" placeholder="اسم المُهدى إليه (مثال: الأستاذ كمال المحترم)" oninput="inscribeManuscript()">
+                <input type="text" id="sender-name" class="gold-input" placeholder="اسم المُهدي (مثال: الطالب / فريق العمل)" oninput="inscribeManuscript()">
+                <select id="occasion-type" class="gold-input" style="min-width: 215px;" onchange="inscribeManuscript()">
+                    <option value="arabic">اليوم العالمي للغة العربية</option>
+                    <option value="newyear">مطلع العام الجديد 2027 م</option>
+                    <option value="both">اليوم العالمي للضاد والعام الجديد</option>
+                </select>
+                <select id="ms-era-select" class="gold-input" style="min-width: 235px;" onchange="changeHistoricalEra()">
+                    <option value="era-kufic">1. طراز المخطوطات الكوفية (الأموي)</option>
+                    <option value="era-abbasid">2. طراز دار الحكمة والوراقين (العباسي)</option>
+                    <option value="era-andalus">3. طراز قصر الحمراء (الأندلسي)</option>
+                    <option value="era-nabataean">4. طراز النقوش النبطية (الجاهلي)</option>
+                    <option value="era-modern">5. طراز النهضة المعاصرة (الحديث)</option>
+                </select>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+                <button type="button" class="filter-btn active" onclick="inscribeManuscript()">✒ تحديث النقش الفوري</button>
+                <button type="button" class="filter-btn" style="border-color: #38bdf8; color: #38bdf8;" onclick="openCleanCertificate()">🖼 معاينة بملء الشاشة</button>
+                <button type="button" class="filter-btn" style="border-color: #4ade80; color: #4ade80;" onclick="downloadCertificateImage()">📥 تحميل الشهادة كصورة (PNG)</button>
+            </div>
+
+            <!-- لوحة المخطوطة التاريخية المزخرفة -->
+            <div id="manuscript-card" class="manuscript-output era-kufic">
+                <span class="ms-corner tl">❖</span>
+                <span class="ms-corner tr">❖</span>
+                <span class="ms-corner bl">❖</span>
+                <span class="ms-corner br">❖</span>
+
+                <div id="ms-era-banner" class="ornament-divider" style="margin-top: 0;">۞ طِرازُ المَخطوطاتِ الكُوفيّة • العَصرُ الأُمَويّ ۞</div>
+                <h3 id="ms-title">إلى عشّاقِ البيانِ ولُغةِ الضّاد</h3>
+                <p id="ms-body">
+                    أسمى آياتِ التهنئةِ والمحبّةِ الصادقةِ بمناسبةِ <strong>اليوم العالمي للغة العربية (18 كانون الأوّل) ومطلع العام الجديد 2027 م</strong>؛ سائلينَ المولى أن يظلَّ لسانُنا العربيُّ منارةً للعلمِ والفصاحةِ والأدبِ الرفيع.
+                </p>
+
+                <div class="ms-footer-row">
+                    <div style="text-align: right;">
+                        <span style="display: block; font-size: 0.9rem; opacity: 0.85;">توقيعُ المُهدي:</span>
+                        <strong id="ms-sender-display" style="font-size: 1.15rem; color: var(--gold-royal);">ديوان الروائع الخالدة</strong>
+                    </div>
+
+                    <div class="ms-seal">
+                        <span>۞ خَتْمُ الدِّيوان ۞</span>
+                        <span id="ms-seal-era" style="font-size: 0.72rem; margin-top: 3px;">الخط الكوفي</span>
+                    </div>
+
+                    <div style="text-align: left;">
+                        <span style="display: block; font-size: 0.9rem; opacity: 0.85;">التاريخ العربي الأصيل:</span>
+                        <strong style="font-size: 1.05rem;">18 كانون الأوّل • 2026 م</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="diwan-footer">
+        <p>أطلس البيان والنثر العربي القديم — نشاط مادة اللغة العربية |اشراف : م.م كمال علي | إعداد حسن حيدر ناجح | 2026</p>
+    </footer>
+    <script src="prose-atlas.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let activeAuthorKey = 'jahiz';
+        let activeProsePillar = 'pride';
+        let proseFontSize = 1.25;
+
+        function loadProseAtlas(authorKey, tabEl) {
+            activeAuthorKey = authorKey;
+            activeProsePillar = 'pride';
+
+            if (tabEl) {
+                document.querySelectorAll('.poet-tab').forEach(t => t.classList.remove('active'));
+                tabEl.classList.add('active');
+            }
+
+            if (typeof applyScreenAura === 'function') {
+                applyScreenAura(authorKey);
+            }
+
+            renderProseStage();
+        }
+
+        function switchProsePillar(pillarKey) {
+            activeProsePillar = pillarKey;
+            renderProseStage();
+        }
+
+        function buildInteractiveClauses(rawText) {
+            const parts = rawText.split(/([،؛.!؟])/).filter(p => p.trim() !== "");
+            let html = '';
+            for (let i = 0; i < parts.length; i += 2) {
+                const clause = parts[i] + (parts[i + 1] || '');
+                html += `<span class="smart-clause" onclick="highlightClause(this)">${clause} </span>`;
+            }
+            return html;
+        }
+
+        function highlightClause(spanEl) {
+            const para = spanEl.closest('.prose-paragraph');
+            const isAlreadyHighlighted = spanEl.classList.contains('highlighted-clause');
+
+            para.querySelectorAll('.smart-clause').forEach(c => c.classList.remove('highlighted-clause'));
+
+            if (!isAlreadyHighlighted) {
+                para.classList.add('focus-active');
+                spanEl.classList.add('highlighted-clause');
+            } else {
+                para.classList.remove('focus-active');
+            }
+        }
+
+        function stepSmartClause(dir) {
+            const para = document.querySelector('.prose-paragraph');
+            if (!para) return;
+            const clauses = Array.from(para.querySelectorAll('.smart-clause'));
+            if (clauses.length === 0) return;
+
+            let currentIdx = clauses.findIndex(c => c.classList.contains('highlighted-clause'));
+            let nextIdx = (currentIdx === -1) ? 0 : (currentIdx + dir + clauses.length) % clauses.length;
+
+            clauses.forEach(c => c.classList.remove('highlighted-clause'));
+            para.classList.add('focus-active');
+            clauses[nextIdx].classList.add('highlighted-clause');
+        }
+
+        function clearSmartFocus() {
+            const para = document.querySelector('.prose-paragraph');
+            if (para) {
+                para.classList.remove('focus-active');
+                para.querySelectorAll('.smart-clause').forEach(c => c.classList.remove('highlighted-clause'));
+            }
+        }
+
+        function adjustProseSize(delta) {
+            proseFontSize = Math.min(Math.max(proseFontSize + delta, 1.05), 1.85);
+            const para = document.querySelector('.prose-paragraph');
+            if (para) para.style.fontSize = proseFontSize + 'rem';
+        }
+
+        function renderProseStage() {
+            const stage = document.getElementById('prose-stage');
+            if (!stage || typeof proseAtlas === 'undefined') return;
+
+            const author = proseAtlas[activeAuthorKey];
+            const pillar = author.pillars[activeProsePillar];
+
+            stage.className = `poet-stage-box theme-${activeProsePillar}`;
+
+            const keys = ['pride', 'wisdom', 'longing', 'exile'];
+            const gatesHtml = keys.map(k => `
+                <button type="button" class="pillar-gate ${k === activeProsePillar ? 'active' : ''}" onclick="switchProsePillar('${k}')">
+                    ${author.pillars[k].pillarName}
+                </button>
+            `).join('');
+
+            const sceneHtml = (typeof buildKineticScene === 'function') ? buildKineticScene(activeProsePillar) : '';
+
+            stage.innerHTML = `
+                ${sceneHtml}
+                <div style="border-bottom: 1px dashed var(--gold-dim); padding-bottom: 15px; margin-bottom: 15px;">
+                    <h2 style="color: #d4af37; font-size: 1.75rem; margin-bottom: 5px;">${author.name}</h2>
+                    <span style="color: #f3d266; font-size: 0.95rem; font-weight: bold;">${author.title}</span>
+                    <p style="color: #f4eedc; margin-top: 10px; font-size: 1.05rem;">${author.bio}</p>
+                </div>
+
+                <div class="pillars-grid">${gatesHtml}</div>
+
+                <article class="prose-card active-read" style="cursor: default; margin-bottom: 0; background: rgba(15, 13, 10, 0.84); backdrop-filter: blur(5px);">
+                    <div class="poem-header">
+                        <h3>${pillar.title}</h3>
+                        <span class="author-badge">${pillar.source}</span>
+                    </div>
+
+                    <div class="life-insight-banner">
+                        <strong>💡 الحكمة المستخلصة:</strong> ${pillar.insight}
+                    </div>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center;">
+                        <button type="button" class="filter-btn" style="padding: 4px 12px; font-size: 0.9rem;" onclick="stepSmartClause(-1)">❮ العبارة السابقة</button>
+                        <button type="button" class="filter-btn active" style="padding: 4px 12px; font-size: 0.9rem;" onclick="stepSmartClause(1)">العبارة التالية ❯</button>
+                        <button type="button" class="filter-btn" style="padding: 4px 12px; font-size: 0.9rem;" onclick="clearSmartFocus()">👁 إظهار الكل</button>
+                        <button type="button" class="filter-btn" style="padding: 4px 12px; font-size: 0.9rem;" onclick="adjustProseSize(0.15)">أ+ تكبير</button>
+                        <button type="button" class="filter-btn" style="padding: 4px 12px; font-size: 0.9rem;" onclick="adjustProseSize(-0.15)">أ- تصغير</button>
+                    </div>
+
+                    <p class="prose-text prose-paragraph" style="font-size: ${proseFontSize}rem;">
+                        ${buildInteractiveClauses(pillar.text)}
+                    </p>
+                    <small style="color: #d4af37;">✨ تلميح المسطرة الذكية: اضغط على أي عبارة داخل النص أو استخدم أزرار التنقل أعلاه لتسليط الضوء الذهبي عليها أثناء الشرح.</small>
+                </article>
+            `;
+        }
+
+        const historicalErasData = {
+            "era-kufic": {
+                banner: "۞ طِرازُ المَخطوطاتِ الكُوفيّة • العَصرُ الأُمَويّ ۞",
+                seal: "الخط الكوفي",
+                font: "Reem Kufi"
+            },
+            "era-abbasid": {
+                banner: "۞ طِرازُ دارِ الحِكمَةِ وَالوَرّاقين • العَصرُ العَبّاسيّ ۞",
+                seal: "خط النسخ والثلث",
+                font: "Amiri"
+            },
+            "era-andalus": {
+                banner: "۞ طِرازُ قَصرِ الحَمراءِ وَالزَّخرَفَةِ الأَندَلُسيّة ۞",
+                seal: "الخط الأندلسي",
+                font: "Aref Ruqaa"
+            },
+            "era-nabataean": {
+                banner: "۞ طِرازُ النُّقوشِ النَّبَطيّةِ وَالمُعَلَّقاتِ الجاهِليّة ۞",
+                seal: "النقش النبطي",
+                font: "Kufam"
+            },
+            "era-modern": {
+                banner: "۞ طِرازُ النَّهضَةِ العَربيّةِ وَالدِّيوانِ المُعاصِر ۞",
+                seal: "الخط الديواني",
+                font: "Cairo"
+            }
+        };
+
+          function changeHistoricalEra() {
+            const card = document.getElementById('manuscript-card');
+            const eraKey = document.getElementById('ms-era-select').value;
+            const info = historicalErasData[eraKey];
+
+            card.className = `manuscript-output ${eraKey}`;
+            if (info) {
+                document.getElementById('ms-era-banner').innerText = info.banner;
+                document.getElementById('ms-seal-era').innerText = info.seal;
+                
+                // فرض تغيير الخط مباشرة على الشهادة بالكامل
+                if (eraKey === 'era-kufic' || eraKey === 'era-nabataean') {
+                    card.style.fontFamily = "'LocalKufi', sans-serif";
+                } else if (eraKey === 'era-andalus') {
+                    card.style.fontFamily = "'LocalRuqaa', serif";
+                } else {
+                    card.style.fontFamily = "'LocalAmiri', serif";
+                }
+            }
+        }
+
+
+        function inscribeManuscript() {
+            const guestVal = document.getElementById('guest-name').value.trim();
+            const senderVal = document.getElementById('sender-name').value.trim();
+            const occ = document.getElementById('occasion-type').value;
+            const card = document.getElementById('manuscript-card');
+
+            document.getElementById('ms-title').innerText = guestVal ? `إلى ${guestVal}` : "إلى عشّاقِ البيانِ ولُغةِ الضّاد";
+            document.getElementById('ms-sender-display').innerText = senderVal ? senderVal : "ديوان الروائع الخالدة";
+
+            const bodyEl = document.getElementById('ms-body');
+            if (occ === "arabic") {
+                bodyEl.innerHTML = `بمناسبةِ <strong>اليوم العالمي للغة العربية (18 كانون الأوّل)</strong>، نرفعُ إليكم أصدقَ عباراتِ التقديرِ والمحبّة؛ فبأمثالِكم تزهو لغةُ الضادِ بياناً وفصاحةً وشموخاً عبر الأجيال.`;
+            } else if (occ === "newyear") {
+                bodyEl.innerHTML = `مع إطلالةِ <strong>العام الجديد 2027 م</strong>، نُهديكم أرقَّ التهاني وأجملَ الأماني؛ راجينَ لكم عاماً حافلاً بالعلمِ الرصينِ والإبداعِ والرفعة.`;
+            } else {
+                bodyEl.innerHTML = `أسمى آياتِ التهنئةِ والمحبّةِ الصادقةِ بمناسبةِ <strong>اليوم العالمي للغة العربية (18 كانون الأوّل) ومطلع العام الجديد 2027 م</strong>؛ سائلينَ المولى أن يباركَ في علمِكم وأن تظلَّ العربيةُ تاجَ البيان.`;
+            }
+
+            if (card) {
+                card.style.transform = "scale(1.015)";
+                setTimeout(() => { card.style.transform = "scale(1)"; }, 250);
+            }
+        }
+
+        function openCleanCertificate() {
+            let modal = document.getElementById('clean-cert-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'clean-cert-modal';
+                modal.className = 'print-preview-modal';
+                document.body.appendChild(modal);
+            }
+
+            const certClone = document.getElementById('manuscript-card').cloneNode(true);
+            certClone.style.width = '95%';
+            certClone.style.maxWidth = '820px';
+            certClone.style.margin = '0 auto';
+
+            modal.innerHTML = '';
+            modal.appendChild(certClone);
+
+            const bar = document.createElement('div');
+            bar.style.cssText = 'margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;';
+            bar.innerHTML = `
+                <button type="button" class="filter-btn active" onclick="downloadCertificateImage()">📥 تحميل الشهادة كصورة (PNG)</button>
+                <button type="button" class="filter-btn" style="border-color: #f87171; color: #f87171;" onclick="document.getElementById('clean-cert-modal').classList.remove('open')">✖ إغلاق المعاينة</button>
+            `;
+            modal.appendChild(bar);
+            modal.classList.add('open');
+        }
+
+                function downloadCertificateImage() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 800;
+            const ctx = canvas.getContext('2d');
+
+            // تفعيل الاتجاه العربي الصحيح لمنع انقلاب النقاط والأرقام
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'center';
+
+            const era = document.getElementById('ms-era-select').value;
+            const guest = document.getElementById('ms-title').innerText;
+            const sender = document.getElementById('ms-sender-display').innerText;
+            const banner = document.getElementById('ms-era-banner').innerText;
+            const bodyText = document.getElementById('ms-body').innerText.replace(/\.$/, '');
+
+            let bg1 = '#261f14', bg2 = '#0f0c08', gold = '#f3d266', textCol = '#f4eedc';
+            let fontFam = 'LocalKufi';
+
+            if (era === 'era-abbasid') { bg1 = '#fcf5e3'; bg2 = '#e6d2a8'; gold = '#6e4710'; textCol = '#261708'; fontFam = 'LocalAmiri'; }
+            else if (era === 'era-andalus') { bg1 = '#0f3327'; bg2 = '#061711'; gold = '#f3d266'; textCol = '#ecfdf5'; fontFam = 'LocalRuqaa'; }
+            else if (era === 'era-nabataean') { bg1 = '#3b2316'; bg2 = '#170d08'; gold = '#e09f5a'; textCol = '#fce8d5'; fontFam = 'LocalKufi'; }
+            else if (era === 'era-modern') { bg1 = '#132542'; bg2 = '#08101f'; gold = '#7dd3fc'; textCol = '#f0f9ff'; fontFam = 'LocalAmiri'; }
+
+            const grad = ctx.createRadialGradient(600, 400, 80, 600, 400, 750);
+            grad.addColorStop(0, bg1);
+            grad.addColorStop(1, bg2);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1200, 800);
+
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = 8;
+            ctx.strokeRect(30, 30, 1140, 740);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(48, 48, 1104, 704);
+
+            ctx.fillStyle = gold;
+            ctx.font = `bold 26px "${fontFam}", Tahoma, serif`;
+            ctx.fillText(banner, 600, 125);
+
+            ctx.font = `bold 46px "${fontFam}", Tahoma, serif`;
+            ctx.fillText(guest, 600, 225);
+
+            ctx.fillStyle = textCol;
+            ctx.font = `30px "${fontFam}", Tahoma, serif`;
+            const words = bodyText.split(' ');
+            let line = '', y = 325;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > 940 && n > 0) {
+                    ctx.fillText(line.trim(), 600, y);
+                    line = words[n] + ' ';
+                    y += 54;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim() + ' ✦', 600, y);
+
+            // التوقيع والتاريخ العربي الصحيح بدون انقلاب
+            ctx.fillStyle = gold;
+            ctx.font = `bold 24px "${fontFam}", Tahoma, serif`;
+            ctx.fillText(`المُهدي: ${sender}`, 910, 665);
+            ctx.fillText(`18 كانون الأوّل 2026 م`, 290, 665);
+
+            // الختم الديواني المزخرف
+            ctx.beginPath();
+            ctx.arc(600, 650, 60, 0, Math.PI * 2);
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.font = `bold 19px "${fontFam}", Tahoma, serif`;
+            ctx.fillText('۞ ختم الديوان ۞', 600, 656);
+
+            const link = document.createElement('a');
+            link.download = `شهادة-لغة-الضاد-${era}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProseStage();
+        });
+    </script>
+    
+</body>
+</html>

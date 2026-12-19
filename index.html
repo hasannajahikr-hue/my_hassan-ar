@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أطلس الحياة عند فحول الشعر العربي | ديوان الروائع الخالدة</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .atlas-dashboard {
+            max-width: 1120px;
+            margin: 25px auto;
+            padding: 0 20px 50px;
+        }
+        .poets-selector-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .poet-tab {
+            background: linear-gradient(145deg, #1d1812, #110e0a);
+            border: 1px solid var(--gold-dim);
+            border-bottom: 3px solid var(--gold-dim);
+            border-radius: 14px;
+            padding: 16px 12px;
+            color: var(--ivory-text);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .poet-tab:hover, .poet-tab.active {
+            background: linear-gradient(145deg, #2b2318, #19140d);
+            border-color: var(--gold-royal);
+            border-bottom: 4px solid var(--gold-royal);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+        }
+        .poet-tab h3 {
+            color: var(--gold-royal);
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        .poet-tab span {
+            font-size: 0.85rem;
+            color: var(--muted-sand);
+        }
+        .poet-stage-box {
+            background: var(--bg-parchment-dark);
+            border: 2px solid var(--gold-royal);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        .poet-stage-box > *:not(.kinetic-canvas) {
+            position: relative;
+            z-index: 2;
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 22px 0;
+        }
+        .pillar-gate {
+            background: #14110c;
+            border: 1px solid var(--gold-dim);
+            color: var(--ivory-text);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+        .pillar-gate:hover, .pillar-gate.active {
+            background: linear-gradient(145deg, #e5c158, #b58e22);
+            color: #0c0b09;
+            border-color: var(--gold-royal);
+            box-shadow: 0 5px 18px rgba(212, 175, 55, 0.35);
+        }
+        .life-insight-banner {
+            background: rgba(212, 175, 55, 0.1);
+            border-right: 4px solid var(--gold-royal);
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #f3d266;
+            font-size: 1.05rem;
+        }
+        .animated-bayt {
+            opacity: 0;
+            transform: translateX(25px);
+            animation: slideVerseIn 0.5s ease-out forwards;
+        }
+        @keyframes slideVerseIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="diwan-header">
+        <div class="brand-title">
+            <span style="font-size: 1.8rem; color: #d4af37;">۞</span>
+            <h1>ديوان الروائع الخالدة</h1>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" style="background: #d4af37; color: #0c0b09;">أطلس الحياة والشعر</a>
+            <a href="stage.html">سُوقُ عُكاظ التفاعلي</a>
+            <a href="muallaqat.html">المُعلّقات وأزمات العصر</a>
+            <a href="arabic-day.html">اليوم العالمي للضاد ✦</a>
+        </nav>
+    </header>
+
+    <div class="poetry-ticker">
+        <div class="ticker-content">
+            ✦ وَمَا نَيْلُ الْمَطَالِبِ بِالتَّمَنِّي وَلَكِنْ تُؤْخَذُ الدُّنْيَا غِلَابَا ✦ &nbsp;&nbsp;&nbsp;&nbsp; ✦ إِذَا غَامَرْتَ فِي شَرَفٍ مَرُومٍ فَلَا تَقْنَعْ بِمَا دُونَ النُّجُومِ ✦ &nbsp;&nbsp;&nbsp;&nbsp; ✦ وَظُلْمُ ذَوِي الْقُرْبَى أَشَدُّ مَضَاضَةً عَلَى الْمَرْءِ مِنْ وَقْعِ الْحُسَامِ الْمُهَنَّدِ ✦
+        </div>
+    </div>
+    <main class="atlas-dashboard">
+        <div style="text-align: center; margin-bottom: 24px;">
+            <h2 style="color: #d4af37; font-size: 2rem; margin-bottom: 8px;">۞ أطلسُ الحياةِ عند فحولِ الشِّعر العربي ۞</h2>
+            <p style="color: #b8ad94; font-size: 1.12rem; max-width: 820px; margin: 0 auto;">
+                موسوعةٌ تفاعليةٌ تستحضرُ تجاربَ الحياةِ الإنسانيةِ الكاملةِ عند أعظمِ شعراءِ العربية؛ اختر الشاعر ثم تنقّل بين أركان الحياة الأربعة ليتبدّل المشهد البصري وتظهر القصيدة (انقر على أي بيت لكشف شرحه).
+            </p>
+        </div>
+        
+        <!-- 1. شريط اختيار الشعراء الخمسة -->
+        <div class="poets-selector-bar" id="poets-bar">
+            <div class="poet-tab active" onclick="loadPoetAtlas('mutanabbi', this)">
+                <h3>أبو الطيب المتنبي</h3>
+                <span>العصر العباسي • 4 قصائد</span>
+            </div>
+            <div class="poet-tab" onclick="loadPoetAtlas('imru', this)">
+                <h3>امرؤ القيس</h3>
+                <span>العصر الجاهلي • 4 قصائد</span>
+            </div>
+            <div class="poet-tab" onclick="loadPoetAtlas('antara', this)">
+                <h3>عنترة بن شداد</h3>
+                <span>العصر الجاهلي • 4 قصائد</span>
+            </div>
+            <div class="poet-tab" onclick="loadPoetAtlas('tarafa', this)">
+                <h3>طرفة بن العبد</h3>
+                <span>العصر الجاهلي • 4 قصائد</span>
+            </div>
+            <div class="poet-tab" onclick="loadPoetAtlas('muraqqish', this)">
+                <h3>المرقش الأكبر</h3>
+                <span>شهيد الفراق • 4 قصائد</span>
+            </div>
+        </div>
+        
+        <!-- 2. مسرح العرض البصري الحي للقصائد (تتغير إضاءته وحركاته مع كل ركن) -->
+        <section class="poet-stage-box theme-pride" id="atlas-stage"></section>
+        
+        <!-- 3. قسم بُوصلة الرُّوح والشِّعر (مناجاة تفاعلية مع وجدان الزائر) -->
+        <section class="soul-compass-box" style="margin-top: 35px; padding: 30px; background: linear-gradient(145deg, #1f1a13, #110e0a); border: 2px solid var(--gold-royal); border-radius: 18px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.75);">
+            <h2 style="color: var(--gold-royal); font-size: 1.75rem; margin-bottom: 10px;">۞ بُوصلةُ الرُّوحِ والشِّعر ۞</h2>
+            <p style="color: var(--muted-sand); font-size: 1.1rem; margin-bottom: 20px;">
+                أخبر الديوانَ بما يختلجُ في روحِكَ الآن، ليُجيبَكَ فحولُ الشِّعرِ بأبياتٍ كأنَّها قيلتْ لأجلِكَ وحدَك:
+            </p>
+            
+            <div class="controls-bar" style="margin-bottom: 20px;">
+                <button type="button" class="filter-btn" onclick="speakToSoul('ambition', this)">🔥 طموحٌ يُتعبُ الجسد</button>
+                <button type="button" class="filter-btn" onclick="speakToSoul('loneliness', this)">🌙 غُربةٌ وشوقٌ للفراق</button>
+                <button type="button" class="filter-btn" onclick="speakToSoul('injustice', this)">⚔ ضيقٌ من ظُلمِ القريب</button>
+                <button type="button" class="filter-btn" onclick="speakToSoul('wisdom', this)">🕯 حَيرةٌ وبحثٌ عن السكينة</button>
+            </div>
+            
+            <div id="soul-message-area" style="display: none; max-width: 820px; margin: 0 auto; padding: 22px; background: rgba(0, 0, 0, 0.4); border-right: 4px solid var(--gold-royal); border-radius: 12px; text-align: right;">
+                <p id="soul-whisper" style="color: #f3d266; font-size: 1.15rem; font-weight: bold; margin-bottom: 14px;"></p>
+                <div id="soul-verse" class="bayt" style="margin-bottom: 0; cursor: default;"></div>
+            </div>
+        </section>
+        
+        <!-- 4. بوابات الانتقال السريع لأقسام الموسوعة -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 35px;">
+            <div class="poet-tab" style="text-align: right; padding: 22px;" onclick="location.href='stage.html'">
+                <h3>۞ سُوقُ عُكاظ التفاعلي</h3>
+                <p style="color: #f4eedc; font-size: 0.98rem; margin-top: 8px;">اختر شاعرك وغرض القصيدة وشاهد الأبيات تُنقش بالأنيميشن مع تحدي الفهم السريع.</p>
+            </div>
+            <div class="poet-tab" style="text-align: right; padding: 22px;" onclick="location.href='muallaqat.html'">
+                <h3>⚖ المُعلّقات وأزمات العصر</h3>
+                <p style="color: #f4eedc; font-size: 0.98rem; margin-top: 8px;">كيف عالجت المعلقات السبع قضايا التبعية الفكرية، الصراعات، والضياع في عالمنا اليوم؟</p>
+            </div>
+            <div class="poet-tab" style="text-align: right; padding: 22px;" onclick="location.href='arabic-day.html'">
+                <h3>✒ اليوم العالمي للغة الضاد</h3>
+                <p style="color: #f4eedc; font-size: 0.98rem; margin-top: 8px;">درر النثر العربي القديم، مسطرة القراءة المضيئة، واستوديو نقش مخطوطة تهنئة باسمك.</p>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="diwan-footer">
+        <p>أطلس الحياة عند فحول الشعر العربي — نشاط مادة اللغة العربية | اشراف: م.م كمال علي | إعداد: حسن حيدر ناجح | 2026
+        </p>
+    </footer>
+    
+    <!-- ربط ملفات البيانات والبرمجة الخارجية بالترتيب الصحيح -->
+    <script src="poets-atlas.js"></script>
+    <script src="script.js"></script>
+    </body>
+    </html>
